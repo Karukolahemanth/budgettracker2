@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Tracker</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f0f4f8; padding: 20px; max-width: 500px; margin: auto;">
+
+  <h2 style="text-align: center; color: #333;">Budget Tracker</h2>
+
+  <div style="margin: 20px 0; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <h3>Balance: $<span id="balance">0.00</span></h3>
+  </div>
+
+  <div style="margin: 20px 0; background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <p>Income: $<span id="totalIncome">0.00</span></p>
+    <p>Expenses: $<span id="totalExpense">0.00</span></p>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+    <input type="text" id="description" placeholder="Description" style="padding: 10px; flex: 1;" />
+    <input type="number" id="amount" placeholder="Amount" style="padding: 10px; flex: 1;" />
+    <select id="type" style="padding: 10px; flex: 1;">
+      <option value="income">Income</option>
+      <option value="expense">Expense</option>
+    </select>
+    <button onclick="addTransaction()" style="padding: 10px 15px; background-color: #4caf50; color: white; border: none; cursor: pointer;">Add</button>
+  </div>
+
+  <h3>Transactions</h3>
+  <ul id="transactionList" style="list-style-type: none; padding: 0;"></ul>
+
+  <script>
+    let balance = 0;
+    let income = 0;
+    let expense = 0;
+
+    function addTransaction() {
+      const desc = document.getElementById("description").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+      const type = document.getElementById("type").value;
+
+      if (!desc || isNaN(amount)) {
+        alert("Please enter valid description and amount.");
+        return;
+      }
+
+      const list = document.getElementById("transactionList");
+      const entry = document.createElement("li");
+      entry.textContent = ${desc}: $${amount.toFixed(2)} (${type});
+      entry.setAttribute("style", "background: #e3e3e3; margin: 5px 0; padding: 10px; border-radius: 5px;");
+      list.appendChild(entry);
+
+      if (type === "income") {
+        income += amount;
+      } else {
+        expense += amount;
+      }
+
+      balance = income - expense;
+
+      document.getElementById("balance").textContent = balance.toFixed(2);
+      document.getElementById("totalIncome").textContent = income.toFixed(2);
+      document.getElementById("totalExpense").textContent = expense.toFixed(2);
+
+      document.getElementById("description").value = '';
+      document.getElementById("amount").value = '';
+    }
+  </script>
+</body>
+</html>
